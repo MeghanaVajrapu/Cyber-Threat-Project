@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="cyber-header">
+    <h2><i class="bi bi-reddit"></i> {{ title }}</h2>
+</div>
+
+<div class="row">
+    <!-- Dataset Distribution (Pie Chart) -->
+    <div class="col-md-6 mb-4">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-secondary text-info">
+                <i class="bi bi-pie-chart-fill"></i> Threat Distribution (Test Data)
+            </div>
+            <div class="card-body">
+                <canvas id="redditPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- BERT & SBERT Accuracy (Pie Charts) -->
+    <div class="col-md-6 mb-4">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-secondary text-warning">
+                <i class="bi bi-pie-chart-fill"></i> Model Performance (Accuracy)
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <canvas id="bertPieChart"></canvas>
+                        <p class="text-center mt-2 small text-muted">BERT</p>
+                    </div>
+                    <div class="col-6">
+                        <canvas id="sbertPieChart"></canvas>
+                        <p class="text-center mt-2 small text-muted">SBERT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card cyber-card text-center p-3">
+            <p class="text-muted mb-0">
+                <i class="bi bi-info-circle"></i>
+                <strong>Reddit Test Dataset:</strong> {{ stats.total }} Total Posts
+                <span class="mx-2">|</span>
+                <strong>Threats:</strong> {{ stats.threat }}
+                <span class="mx-2">|</span>
+                <strong>Safe:</strong> {{ stats.safe }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // --- Data from Flask ---
+    const threatCount = {{ stats.threat }};
+    const safeCount = {{ stats.safe }};
+
+    // --- Chart 1: Pie Chart ---
+    const ctx1 = document.getElementById('redditPieChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+            labels: ['Threats', 'Safe'],
+            datasets: [{
+                data: [threatCount, safeCount],
+                backgroundColor: [
+                    'rgba(220, 53, 69, 0.8)', // Red (Threats)
+                    'rgba(46, 160, 67, 0.8)'  // Green (Safe)
+                ],
+                borderColor: [
+                    'rgba(220, 53, 69, 1)',
+                    'rgba(46, 160, 67, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#c9d1d9' }
+                }
+            }
+        }
+    });
+
+    // --- Chart 2: BERT Performance (Pie Chart) ---
+    const bertCorrect = {{ performance.bert_correct }};
+    const bertIncorrect = {{ performance.bert_incorrect }};
+
+    const ctx2 = document.getElementById('bertPieChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Correct Predictions', 'Incorrect'],
+            datasets: [{
+                data: [bertCorrect, bertIncorrect],
+                backgroundColor: [
+                    'rgba(46, 160, 67, 0.8)', // Green (Correct)
+                    'rgba(220, 53, 69, 0.8)'  // Red (Incorrect)
+                ],
+                borderColor: [
+                    'rgba(46, 160, 67, 1)',
+                    'rgba(220, 53, 69, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#c9d1d9' } },
+                title: { display: true, text: 'BERT Accuracy ({{ performance.bert_accuracy }}%)', color: '#c9d1d9' }
+            }
+        }
+    });
+
+    // --- Chart 3: SBERT Performance (Pie Chart) ---
+    const sbertCorrect = {{ performance.sbert_correct }};
+    const sbertIncorrect = {{ performance.sbert_incorrect }};
+
+    const ctx3 = document.getElementById('sbertPieChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'doughnut',
+        data: {
+            labels: ['Correct Predictions', 'Incorrect'],
+            datasets: [{
+                data: [sbertCorrect, sbertIncorrect],
+                backgroundColor: [
+                    'rgba(46, 160, 67, 0.8)', // Green (Correct)
+                    'rgba(220, 53, 69, 0.8)'  // Red (Incorrect)
+                ],
+                borderColor: [
+                    'rgba(46, 160, 67, 1)',
+                    'rgba(220, 53, 69, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#c9d1d9' } },
+                title: { display: true, text: 'SBERT Accuracy ({{ performance.sbert_accuracy }}%)', color: '#c9d1d9' }
+            }
+        }
+    });
+</script>
+{% endblock %}

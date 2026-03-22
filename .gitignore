@@ -1,0 +1,40 @@
+# Virtual environment
+venv/
+.venv/
+
+# Model checkpoints and trained models (too large for GitHub)
+checkpoints/
+final_bert_model/
+fine_tuned_model/
+bert_classifier_results/
+tmp_trainer/
+
+# Large data files
+tweets_final.csv
+enterprise-attack.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables (contains API keys)
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Gemini agent files
+.gemini/
+
+# PDF and PPT files
+*.pdf
+*.pptx
+
+# Charts copy
+charts copy/

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="cyber-header">
+    <h2><i class="bi bi-graph-up"></i> {{ title }}</h2>
+</div>
+
+<div class="row">
+    <!-- Dataset Distribution (Ground Truth) -->
+    <div class="col-md-6 mb-4">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-secondary text-info">
+                <i class="bi bi-twitter"></i> Twitter Dataset Distribution (Ground Truth)
+            </div>
+            <div class="card-body">
+                <canvas id="datasetChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Performance Comparison -->
+    <div class="col-md-6 mb-4">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-secondary text-warning">
+                <i class="bi bi-bar-chart-fill"></i> Model Accuracy Comparison
+            </div>
+            <div class="card-body">
+                <canvas id="modelChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card cyber-card text-center p-3">
+            <p class="text-muted mb-0">
+                <i class="bi bi-info-circle"></i>
+                <strong>Twitter Output:</strong> {{ stats.threat }} Threats / {{ stats.safe }} Safe
+                <span class="mx-2">|</span>
+                <strong>BERT Accuracy:</strong> {{ performance.bert_accuracy }}%
+                <span class="mx-2">|</span>
+                <strong>SBERT Accuracy:</strong> {{ performance.sbert_accuracy }}%
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // --- Data from Flask ---
+    const threatCount = {{ stats.threat }};
+    const safeCount = {{ stats.safe }};
+    const bertAcc = {{ performance.bert_accuracy }};
+    const sbertAcc = {{ performance.sbert_accuracy }};
+
+    // --- Chart 1: Dataset Distribution (Pie) ---
+    const ctx1 = document.getElementById('datasetChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+            labels: ['Threats', 'Safe'],
+            datasets: [{
+                data: [threatCount, safeCount],
+                backgroundColor: [
+                    'rgba(218, 54, 51, 0.8)', // Neon Red
+                    'rgba(46, 160, 67, 0.8)'  // Neon Green
+                ],
+                borderColor: [
+                    'rgba(218, 54, 51, 1)',
+                    'rgba(46, 160, 67, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#c9d1d9' }
+                }
+            }
+        }
+    });
+
+    // --- Chart 2: Model Accuracy (Bar) ---
+    const ctx2 = document.getElementById('modelChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['BERT (Base)', 'SBERT (Semantic)'],
+            datasets: [{
+                label: 'Accuracy (%)',
+                data: [bertAcc, sbertAcc],
+                backgroundColor: [
+                    'rgba(255, 193, 7, 0.7)', // Warning Yellow
+                    'rgba(13, 202, 240, 0.7)' // Info Cyan
+                ],
+                borderColor: [
+                    'rgba(255, 193, 7, 1)',
+                    'rgba(13, 202, 240, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: { color: 'rgba(255,255,255,0.1)' },
+                    ticks: { color: '#c9d1d9' }
+                },
+                x: {
+                    grid: { color: 'rgba(255,255,255,0.1)' },
+                    ticks: { color: '#c9d1d9' }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: '#c9d1d9' }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

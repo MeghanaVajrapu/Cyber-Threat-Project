@@ -1,0 +1,997 @@
+MALWARE::hdoor
+MALWARE::trickbot
+MALWARE::cd00r
+MALWARE::powerduke
+MALWARE::ekans
+MALWARE::blindingcan
+MALWARE::ninja
+MALWARE::pikabot
+MALWARE::wiarp
+MALWARE::rcsession
+MALWARE::spark
+MALWARE::quietsieve
+MALWARE::synack
+MALWARE::bumblebee
+MALWARE::murkytop
+MALWARE::acidrain
+MALWARE::griffon
+MALWARE::exaramel for windows
+MALWARE::amadey
+MALWARE::jumbledpath
+MALWARE::rdfsniffer
+MALWARE::nicecurl
+MALWARE::proxysvc
+MALWARE::orz
+MALWARE::torisma
+MALWARE::nokki
+MALWARE::yty
+MALWARE::backdoor.oldrea
+MALWARE::dogcall
+MALWARE::stuxnet
+MALWARE::downdelph
+MALWARE::rotajakiro
+MALWARE::avoslocker
+MALWARE::seasharpee
+MALWARE::get2
+MALWARE::powruner
+MALWARE::kopiluwak
+MALWARE::robbinhood
+MALWARE::medusa
+MALWARE::versamem
+MALWARE::power loader
+MALWARE::tdtess
+MALWARE::chinoxy
+MALWARE::sharpstage
+MALWARE::paklog
+MALWARE::coathanger
+MALWARE::sardonic
+MALWARE::smoke loader
+MALWARE::halfbaked
+MALWARE::windtail
+MALWARE::misdat
+MALWARE::regeorg
+MALWARE::flipside
+MALWARE::linux rabbit
+MALWARE::adbupd
+MALWARE::emissary
+MALWARE::exaramel for linux
+MALWARE::keymarble
+MALWARE::bubblewrap
+MALWARE::hawkball
+MALWARE::tamecat
+MALWARE::ps1
+MALWARE::ursnif
+MALWARE::castletap
+MALWARE::threatneedle
+MALWARE::ransomhub
+MALWARE::zlib
+MALWARE::redleaves
+MALWARE::miner-c
+MALWARE::powersource
+MALWARE::littlelamb.wooltea
+MALWARE::felismus
+MALWARE::zeus panda
+MALWARE::geminiduke
+MALWARE::havoc
+MALWARE::carrotbat
+MALWARE::matryoshka
+MALWARE::frameworkpos
+MALWARE::gravityrat
+MALWARE::webc2
+MALWARE::prestige
+MALWARE::invisibleferret
+MALWARE::bankshot
+MALWARE::sharpdisco
+MALWARE::strongpity
+MALWARE::happywork
+MALWARE::xcaon
+MALWARE::plaintee
+MALWARE::pony
+MALWARE::winmm
+MALWARE::nebulae
+MALWARE::janicab
+MALWARE::auditcred
+MALWARE::lurid
+MALWARE::toneshell
+MALWARE::upstyle
+MALWARE::kasidet
+MALWARE::hannotog
+MALWARE::oceansalt
+MALWARE::playcrypt
+MALWARE::brave prince
+MALWARE::medusa ransomware
+MALWARE::rainyday
+MALWARE::ecipekac
+MALWARE::appleseed
+MALWARE::bushwalk
+MALWARE::macos.osaminer
+MALWARE::lowball
+MALWARE::netwire
+MALWARE::tinyturla
+MALWARE::pydcrypt
+MALWARE::j-magic
+MALWARE::powerexchange
+MALWARE::bookworm
+MALWARE::hyperstack
+MALWARE::ikitten
+MALWARE::hammertoss
+MALWARE::oldbait
+MALWARE::bad rabbit
+MALWARE::cosmicduke
+MALWARE::evilgrab
+MALWARE::envyscout
+MALWARE::sslmm
+MALWARE::staticplugin
+MALWARE::imaploader
+MALWARE::greyenergy
+MALWARE::darkmoon
+MALWARE::gomir
+MALWARE::aria-body
+MALWARE::emotet
+MALWARE::snugride
+MALWARE::olympic destroyer
+MALWARE::boldmove
+MALWARE::crimson
+MALWARE::tomiris
+MALWARE::teardrop
+MALWARE::dusttrap
+MALWARE::turian
+MALWARE::thincrust
+MALWARE::badhatch
+MALWARE::machete
+MALWARE::powerless
+MALWARE::action rat
+MALWARE::avenger
+MALWARE::dustpan
+MALWARE::prikormka
+MALWARE::pubload
+MALWARE::gootloader
+MALWARE::pingpull
+MALWARE::wellmess
+MALWARE::dacls
+MALWARE::dropbook
+MALWARE::woody rat
+MALWARE::mafalda
+MALWARE::karae
+MALWARE::squirrelwaffle
+MALWARE::elmer
+MALWARE::canonstager
+MALWARE::polyglotduke
+MALWARE::hexeval loader
+MALWARE::umbreon
+MALWARE::auto stealer
+MALWARE::shrinklocker
+MALWARE::hildegard
+MALWARE::agent.btz
+MALWARE::slowdrift
+MALWARE::shutterspeed
+MALWARE::sombrat
+MALWARE::odagent
+MALWARE::blackbyte 2.0 ransomware
+MALWARE::flawedgrace
+MALWARE::flashflood
+MALWARE::flawedammyy
+MALWARE::snip3
+MALWARE::fyanti
+MALWARE::rifdoor
+MALWARE::sugarush
+MALWARE::lofise
+MALWARE::hoplight
+MALWARE::cuckoo stealer
+MALWARE::guloader
+MALWARE::mobileorder
+MALWARE::wastedlocker
+MALWARE::regduke
+MALWARE::prolock
+MALWARE::moneybird
+MALWARE::invisimole
+MALWARE::claimloader
+MALWARE::p.a.s. webshell
+MALWARE::quietexit
+MALWARE::naid
+MALWARE::apostle
+MALWARE::volgmer
+MALWARE::winerack
+MALWARE::whispergate
+MALWARE::fruitfly
+MALWARE::zerot
+MALWARE::keydnap
+MALWARE::acidpour
+MALWARE::rdat
+MALWARE::hacking team uefi rootkit
+MALWARE::skidmap
+MALWARE::okrum
+MALWARE::translatext
+MALWARE::regin
+MALWARE::bonadan
+MALWARE::line dancer
+MALWARE::samsam
+MALWARE::neoichor
+MALWARE::conti
+MALWARE::raspberry robin
+MALWARE::mispadu
+MALWARE::remotecmd
+MALWARE::megazord
+MALWARE::diavol
+MALWARE::reptile
+MALWARE::raindrop
+MALWARE::doki
+MALWARE::textmate
+MALWARE::siloscape
+MALWARE::blackcat
+MALWARE::fysbis
+MALWARE::icedid
+MALWARE::vermin
+MALWARE::uboatrat
+MALWARE::nightdoor
+MALWARE::markirat
+MALWARE::powershower
+MALWARE::kazuar
+MALWARE::navrat
+MALWARE::darkcomet
+MALWARE::neteagle
+MALWARE::pooraim
+MALWARE::hui loader
+MALWARE::chimneysweep
+MALWARE::ragnar locker
+MALWARE::fatduke
+MALWARE::lucifer
+MALWARE::blackenergy
+MALWARE::zwshell
+MALWARE::zeroaccess
+MALWARE::glasstoken
+MALWARE::dcsrv
+MALWARE::dratzarus
+MALWARE::boostwrite
+MALWARE::rising sun
+MALWARE::aspxspy
+MALWARE::notpetya
+MALWARE::shimrat
+MALWARE::chrommme
+MALWARE::badflick
+MALWARE::obliquerat
+MALWARE::shotput
+MALWARE::avaddon
+MALWARE::conficker
+MALWARE::socgholish
+MALWARE::flagpro
+MALWARE::hi-zor
+MALWARE::spicyomelette
+MALWARE::xagentosx
+MALWARE::green lambert
+MALWARE::china chopper
+MALWARE::snappytcp
+MALWARE::calendar
+MALWARE::lockergoga
+MALWARE::lightspy
+MALWARE::chaos
+MALWARE::isminjector
+MALWARE::punchbuggy
+MALWARE::goldmax
+MALWARE::hellokitty
+MALWARE::costabricks
+MALWARE::cheerscrypt
+MALWARE::lightwire
+MALWARE::keyboy
+MALWARE::poshspy
+MALWARE::miniduke
+MALWARE::hyperbro
+MALWARE::anchor
+MALWARE::line runner
+MALWARE::pteranodon
+MALWARE::darktortilla
+MALWARE::beavertail
+MALWARE::rokrat
+MALWARE::coreshell
+MALWARE::runningrat
+MALWARE::vpnfilter
+MALWARE::splatdropper
+MALWARE::babuk
+MALWARE::exbyte
+MALWARE::darkwatchman
+MALWARE::dyre
+MALWARE::blackmould
+MALWARE::javali
+MALWARE::pacemaker
+MALWARE::lunarloader
+MALWARE::bbsrat
+MALWARE::plugx
+MALWARE::reaver
+MALWARE::bisonal
+MALWARE::multilayer wiper
+MALWARE::s-type
+MALWARE::lumma stealer
+MALWARE::seaduke
+MALWARE::bs2005
+MALWARE::dustysky
+MALWARE::duqu
+MALWARE::truvasys
+MALWARE::remsec
+MALWARE::industroyer2
+MALWARE::sykipot
+MALWARE::explosive
+MALWARE::xbash
+MALWARE::rover
+MALWARE::epic
+MALWARE::lightneuron
+MALWARE::peppy
+MALWARE::keyplug
+MALWARE::cuba
+MALWARE::deathransom
+MALWARE::clambling
+MALWARE::akira
+MALWARE::darkgate
+MALWARE::mongall
+MALWARE::nanhaishu
+MALWARE::lockbit 3.0
+MALWARE::svcready
+MALWARE::thiefquest
+MALWARE::foggyweb
+MALWARE::nglite
+MALWARE::carbanak
+MALWARE::xtunnel
+MALWARE::hydraq
+MALWARE::sharpstats
+MALWARE::ferocious
+MALWARE::homefry
+MALWARE::creepydrive
+MALWARE::caterpillar webshell
+MALWARE::netwalker
+MALWARE::elise
+MALWARE::usbferry
+MALWARE::wannacry
+MALWARE::gazer
+MALWARE::tscookie
+MALWARE::latrodectus
+MALWARE::saint bot
+MALWARE::pay2key
+MALWARE::chaes
+MALWARE::briba
+MALWARE::charmpower
+MALWARE::typeframe
+MALWARE::3para rat
+MALWARE::bundlore
+MALWARE::p8rat
+MALWARE::virtualpie
+MALWARE::evilnum
+MALWARE::komprogo
+MALWARE::smokedham
+MALWARE::mori
+MALWARE::quadagent
+MALWARE::sagerunex
+MALWARE::taintedscribe
+MALWARE::sys10
+MALWARE::pngdowner
+MALWARE::royal
+MALWARE::bendybear
+MALWARE::uroburos
+MALWARE::metamorfo
+MALWARE::spica
+MALWARE::embargo
+MALWARE::trojan.karagany
+MALWARE::bandook
+MALWARE::pipemon
+MALWARE::synful knock
+MALWARE::magicrat
+MALWARE::tinytyphon
+MALWARE::konni
+MALWARE::t9000
+MALWARE::winnti for linux
+MALWARE::rapidpulse
+MALWARE::gh0st rat
+MALWARE::shamoon
+MALWARE::skeleton key
+MALWARE::dnssystem
+MALWARE::molenet
+MALWARE::coraldeck
+MALWARE::jhuhugit
+MALWARE::spaceship
+MALWARE::bluelight
+MALWARE::kgh_spy
+MALWARE::down_new
+MALWARE::ixeshe
+MALWARE::micropsia
+MALWARE::kerrdown
+MALWARE::rarstone
+MALWARE::redline stealer
+MALWARE::vbshower
+MALWARE::bpfdoor
+MALWARE::black basta
+MALWARE::zerocleare
+MALWARE::catchamas
+MALWARE::stonedrill
+MALWARE::oopsie
+MALWARE::4h rat
+MALWARE::roguerobin
+MALWARE::attor
+MALWARE::dealerschoice
+MALWARE::sqlrat
+MALWARE::litepower
+MALWARE::megacortex
+MALWARE::streamex
+MALWARE::ngrok
+MALWARE::boxcaon
+MALWARE::nightclub
+MALWARE::crutch
+MALWARE::akira _v2
+MALWARE::sdbbot
+MALWARE::mosquito
+MALWARE::rtm
+MALWARE::quietcanary
+MALWARE::triton
+MALWARE::derusbi
+MALWARE::blackbyte ransomware
+MALWARE::sodamaster
+MALWARE::hikit
+MALWARE::strelastealer
+MALWARE::grandoreiro
+MALWARE::wellmail
+MALWARE::liteduke
+MALWARE::starloader
+MALWARE::sakula
+MALWARE::vaporrage
+MALWARE::rawpos
+MALWARE::sibot
+MALWARE::zxxz
+MALWARE::tarrask
+MALWARE::gobear
+MALWARE::windshield
+MALWARE::drovorub
+MALWARE::shark
+MALWARE::bazar
+MALWARE::pulsecheck
+MALWARE::kobalos
+MALWARE::badpatch
+MALWARE::messagetap
+MALWARE::ratankba
+MALWARE::sugardump
+MALWARE::xloader
+MALWARE::soundbite
+MALWARE::badcall
+MALWARE::hcdloader
+MALWARE::nidiran
+MALWARE::moonwind
+MALWARE::corklog
+MALWARE::ryuk
+MALWARE::cryptoistic
+MALWARE::hermeticwiper
+MALWARE::abk
+MALWARE::pysa
+MALWARE::wiper
+MALWARE::final1stspy
+MALWARE::mgbot
+MALWARE::ccf32
+MALWARE::kapeka
+MALWARE::lockbit 2.0
+MALWARE::oilcheck
+MALWARE::zebrocy
+MALWARE::pandora
+MALWARE::finfisher
+MALWARE::speakup
+MALWARE::lunarmail
+MALWARE::warpwire
+MALWARE::crossrat
+MALWARE::owaauth
+MALWARE::cadelspy
+MALWARE::cobalt strike
+MALWARE::samplecheck5000
+MALWARE::sunburst
+MALWARE::evilbunny
+MALWARE::wingbird
+MALWARE::cobian rat
+MALWARE::hotcroissant
+MALWARE::servhelper
+MALWARE::jcry
+MALWARE::unknown logger
+MALWARE::revil
+MALWARE::riptide
+MALWARE::valak
+MALWARE::samurai
+MALWARE::pinchduke
+MALWARE::milan
+MALWARE::usbstealer
+MALWARE::osx_oceanlotus.d
+MALWARE::oilbooster
+MALWARE::ccbkdr
+MALWARE::onionduke
+MALWARE::taidoor
+MALWARE::shipshape
+MALWARE::cherry picker
+MALWARE::supernova
+MALWARE::p2p zeus
+MALWARE::kivars
+MALWARE::caddywiper
+MALWARE::cyclops blink
+MALWARE::poisonivy
+MALWARE::seasalt
+MALWARE::nativezone
+MALWARE::nanocore
+MALWARE::tajmahal
+MALWARE::plead
+MALWARE::raccoon stealer
+MALWARE::ipsec helper
+MALWARE::daserf
+MALWARE::goldfinder
+MALWARE::carbon
+MALWARE::lojax
+MALWARE::cardinal rat
+MALWARE::danbot
+MALWARE::biscuit
+MALWARE::calisto
+MALWARE::solar
+MALWARE::pisloader
+MALWARE::goldenspy
+MALWARE::gold dragon
+MALWARE::rgdoor
+MALWARE::ramsay
+MALWARE::neo-regeorg
+MALWARE::fakem
+MALWARE::carberp
+MALWARE::framesting
+MALWARE::hardrain
+MALWARE::nkabuse
+MALWARE::pillowmint
+MALWARE::trailblazer
+MALWARE::revenge rat
+MALWARE::macma
+MALWARE::funnydream
+MALWARE::roadsweep
+MALWARE::sunspot
+MALWARE::mopsled
+MALWARE::more_eggs
+MALWARE::sysupdate
+MALWARE::tinyzbot
+MALWARE::outsteel
+MALWARE::backconfig
+MALWARE::powgoop
+MALWARE::kwampirs
+MALWARE::nerex
+MALWARE::boombox
+MALWARE::deadeye
+MALWARE::punchtrack
+MALWARE::proton
+MALWARE::trojan.mebromi
+MALWARE::mango
+MALWARE::innaputrat
+MALWARE::wirefire
+MALWARE::kessel
+MALWARE::grimagent
+MALWARE::lookback
+MALWARE::steadypulse
+MALWARE::clop
+MALWARE::nettraveler
+MALWARE::yahoyah
+MALWARE::lokibot
+MALWARE::callme
+MALWARE::rockboot
+MALWARE::cloudduke
+MALWARE::egregor
+MALWARE::poetrat
+MALWARE::chopstick
+MALWARE::stealbit
+MALWARE::felixroot
+MALWARE::zxshell
+MALWARE::riflespine
+MALWARE::slightpulse
+MALWARE::ndiskmonitor
+MALWARE::cointicker
+MALWARE::ddkong
+MALWARE::penquin
+MALWARE::babyshark
+MALWARE::cannon
+MALWARE::creepysnail
+MALWARE::build_downer
+MALWARE::melcoz
+MALWARE::winnti for windows
+MALWARE::powerpunch
+MALWARE::bondupdater
+MALWARE::troll stealer
+MALWARE::blackcoffee
+MALWARE::bfg agonizer
+MALWARE::ebury
+MALWARE::kinsing
+MALWARE::pitstop
+MALWARE::meteor
+MALWARE::njrat
+MALWARE::zipline
+MALWARE::maze
+MALWARE::bootrash
+MALWARE::hiupan
+MALWARE::comrat
+MALWARE::turnedup
+MALWARE::chches
+MALWARE::powerstallion
+MALWARE::andromeda
+MALWARE::manjusaka
+MALWARE::iceapple
+MALWARE::jpin
+MALWARE::virtualpita
+MALWARE::metamain
+MALWARE::sidetwist
+MALWARE::koctopus
+MALWARE::mechaflounder
+MALWARE::psylo
+MALWARE::heyoka backdoor
+MALWARE::httpbrowser
+MALWARE::mis-type
+MALWARE::lunarweb
+MALWARE::xcsset
+MALWARE::disco
+MALWARE::dipsind
+MALWARE::octopus
+MALWARE::killdisk
+MALWARE::qilin
+MALWARE::applejeus
+MALWARE::sorefang
+MALWARE::starwhale
+MALWARE::miragefox
+MALWARE::industroyer
+MALWARE::downpaper
+MALWARE::socksbot
+MALWARE::pcexter
+MALWARE::hidedrv
+MALWARE::cozycar
+MALWARE::kevin
+MALWARE::agent tesla
+MALWARE::pasam
+MALWARE::httpclient
+MALWARE::powerstats
+MALWARE::powerton
+MALWARE::starproxy
+MALWARE::eccentricbandwagon
+MALWARE::badnews
+MALWARE::linfo
+MALWARE::goopy
+MALWARE::shadowpad
+MALWARE::remexi
+MALWARE::astaroth
+MALWARE::qakbot
+MALWARE::syscon
+MALWARE::cookieminer
+MALWARE::hancitor
+MALWARE::gelsemium
+MALWARE::jrat
+MALWARE::helminth
+MALWARE::dridex
+MALWARE::bbk
+MALWARE::komplex
+MALWARE::osx/shlayer
+MALWARE::denis
+MALWARE::inc ransomware
+MALWARE::deadwood
+MALWARE::glooxmail
+MALWARE::dok
+MALWARE::splatcloak
+MALWARE::waterbear
+MALWARE::fivehands
+MALWARE::comnie
+MALWARE::vasport
+MALWARE::autoit backdoor
+MALWARE::jss loader
+MALWARE::phoreal
+MALWARE::osinfo
+MALWARE::macspy
+MALWARE::lizar
+MALWARE::dtrack
+MALWARE::h1n1
+MALWARE::slowpulse
+MALWARE::seth-locker
+MALWARE::loudminer
+MALWARE::azorult
+MALWARE::bitpaymer
+MALWARE::backspace
+MALWARE::zox
+MALWARE::uppercut
+MALWARE::advstoreshell
+MALWARE::strifewater
+MALWARE::mivast
+MALWARE::hiddenwasp
+MALWARE::warzonerat
+MALWARE::net crawler
+MALWARE::slothfulmedia
+MALWARE::fallchill
+MALWARE::xorindex loader
+MALWARE::small sieve
+MALWARE::flame
+MALWARE::hermeticwizard
+TOOL::net
+TOOL::remoteutilities
+TOOL::covenant
+TOOL::nppspy
+TOOL::bloodhound
+TOOL::certutil
+TOOL::uacme
+TOOL::shimratreporter
+TOOL::sliver
+TOOL::silenttrinity
+TOOL::powersploit
+TOOL::pacu
+TOOL::windows credential editor
+TOOL::impacket
+TOOL::ipconfig
+TOOL::aadinternals
+TOOL::tasklist
+TOOL::ngrok
+TOOL::lslsass
+TOOL::arp
+TOOL::spwebmember
+TOOL::empire
+TOOL::ifconfig
+TOOL::frp
+TOOL::dsquery
+TOOL::pcshare
+TOOL::rawdisk
+TOOL::netstat
+TOOL::poshc2
+TOOL::fgdump
+TOOL::xcmd
+TOOL::cspy downloader
+TOOL::rclone
+TOOL::mimipenguin
+TOOL::netsh
+TOOL::carrotball
+TOOL::bitsadmin
+TOOL::meek
+TOOL::asyncrat
+TOOL::roadtools
+TOOL::brute ratel c4
+TOOL::peirates
+TOOL::remcos
+TOOL::systeminfo
+TOOL::out1
+TOOL::connectwise
+TOOL::attrib
+TOOL::imminent monitor
+TOOL::ruler
+TOOL::forfiles
+TOOL::winexe
+TOOL::mcmd
+TOOL::nltest
+TOOL::mailsniper
+TOOL::sqlmap
+TOOL::pwdump
+TOOL::responder
+TOOL::pass-the-hash toolkit
+TOOL::donut
+TOOL::mimikatz
+TOOL::gsecdump
+TOOL::ironnetinjector
+TOOL::nbtstat
+TOOL::invoke-psimage
+TOOL::nbtscan
+TOOL::lazagne
+TOOL::ping
+TOOL::cmd
+TOOL::route
+TOOL::esentutl
+TOOL::crackmapexec
+TOOL::koadic
+TOOL::schtasks
+TOOL::cachedump
+TOOL::expand
+TOOL::pupy
+TOOL::reg
+TOOL::ftp
+TOOL::mythic
+TOOL::htran
+TOOL::sdelete
+TOOL::quasarrat
+TOOL::cipher.exe
+TOOL::rubeus
+TOOL::tor
+TOOL::adfind
+TOOL::wevtutil
+TOOL::havij
+TOOL::quick assist
+TOOL::psexec
+THREAT_ACTOR::indrik spider
+THREAT_ACTOR::luminousmoth
+THREAT_ACTOR::medusa group
+THREAT_ACTOR::wizard spider
+THREAT_ACTOR::elderwood
+THREAT_ACTOR::frankenstein
+THREAT_ACTOR::fin7
+THREAT_ACTOR::unc3886
+THREAT_ACTOR::velvet ant
+THREAT_ACTOR::wirte
+THREAT_ACTOR::dragonfly
+THREAT_ACTOR::oilrig
+THREAT_ACTOR::equation
+THREAT_ACTOR::fox kitten
+THREAT_ACTOR::lazarus group
+THREAT_ACTOR::aquatic panda
+THREAT_ACTOR::daggerfly
+THREAT_ACTOR::teamtnt
+THREAT_ACTOR::ta505
+THREAT_ACTOR::inception
+THREAT_ACTOR::admin@338
+THREAT_ACTOR::blacktech
+THREAT_ACTOR::apt42
+THREAT_ACTOR::malteiro
+THREAT_ACTOR::earth lusca
+THREAT_ACTOR::play
+THREAT_ACTOR::sandworm team
+THREAT_ACTOR::unc2452
+THREAT_ACTOR::ta577
+THREAT_ACTOR::turla
+THREAT_ACTOR::suckfly
+THREAT_ACTOR::ember bear
+THREAT_ACTOR::fin6
+THREAT_ACTOR::silence
+THREAT_ACTOR::patchwork
+THREAT_ACTOR::apt28
+THREAT_ACTOR::aoqin dragon
+THREAT_ACTOR::cinnamon tempest
+THREAT_ACTOR::hexane
+THREAT_ACTOR::darkhotel
+THREAT_ACTOR::ke3chang
+THREAT_ACTOR::honeybee
+THREAT_ACTOR::volt typhoon
+THREAT_ACTOR::leafminer
+THREAT_ACTOR::magic hound
+THREAT_ACTOR::apt29
+THREAT_ACTOR::exotic lily
+THREAT_ACTOR::cobalt group
+THREAT_ACTOR::andariel
+THREAT_ACTOR::hafnium
+THREAT_ACTOR::apt39
+THREAT_ACTOR::muddywater
+THREAT_ACTOR::apt38
+THREAT_ACTOR::transparent tribe
+THREAT_ACTOR::apt32
+THREAT_ACTOR::bronze butler
+THREAT_ACTOR::polonium
+THREAT_ACTOR::apt5
+THREAT_ACTOR::backdoordiplomacy
+THREAT_ACTOR::kimsuky
+THREAT_ACTOR::leviathan
+THREAT_ACTOR::storm-1811
+THREAT_ACTOR::ajax security team
+THREAT_ACTOR::akira
+THREAT_ACTOR::mustang panda
+THREAT_ACTOR::lapsus$
+THREAT_ACTOR::chimera
+THREAT_ACTOR::ta2541
+THREAT_ACTOR::toddycat
+THREAT_ACTOR::bitter
+THREAT_ACTOR::rtm
+THREAT_ACTOR::menupass
+THREAT_ACTOR::operation wocao
+THREAT_ACTOR::storm-0501
+THREAT_ACTOR::tropic trooper
+THREAT_ACTOR::mustard tempest
+THREAT_ACTOR::apt19
+THREAT_ACTOR::moses staff
+THREAT_ACTOR::night dragon
+THREAT_ACTOR::molerats
+THREAT_ACTOR::stealth falcon
+THREAT_ACTOR::darkvishnya
+THREAT_ACTOR::apt37
+THREAT_ACTOR::threat group-1314
+THREAT_ACTOR::apt41
+THREAT_ACTOR::inc ransom
+THREAT_ACTOR::fin13
+THREAT_ACTOR::group5
+THREAT_ACTOR::platinum
+THREAT_ACTOR::gallium
+THREAT_ACTOR::fin10
+THREAT_ACTOR::winnti group
+THREAT_ACTOR::fin8
+THREAT_ACTOR::rocke
+THREAT_ACTOR::redecho
+THREAT_ACTOR::saint bear
+THREAT_ACTOR::scattered spider
+THREAT_ACTOR::curium
+THREAT_ACTOR::windigo
+THREAT_ACTOR::blue mockingbird
+THREAT_ACTOR::redcurl
+THREAT_ACTOR::costaricto
+THREAT_ACTOR::fin4
+THREAT_ACTOR::contagious interview
+THREAT_ACTOR::gorgon group
+THREAT_ACTOR::dragonfly 2.0
+THREAT_ACTOR::sidewinder
+THREAT_ACTOR::gelsemium
+THREAT_ACTOR::higaisa
+THREAT_ACTOR::apt30
+THREAT_ACTOR::windshift
+THREAT_ACTOR::confucius
+THREAT_ACTOR::blackbyte
+THREAT_ACTOR::threat group-3390
+THREAT_ACTOR::tonto team
+THREAT_ACTOR::gamaredon group
+THREAT_ACTOR::agrius
+THREAT_ACTOR::sea turtle
+THREAT_ACTOR::rancor
+THREAT_ACTOR::moonstone sleet
+THREAT_ACTOR::ta551
+THREAT_ACTOR::salt typhoon
+THREAT_ACTOR::axiom
+THREAT_ACTOR::dark caracal
+THREAT_ACTOR::nomadic octopus
+THREAT_ACTOR::apt12
+THREAT_ACTOR::apt3
+THREAT_ACTOR::putter panda
+THREAT_ACTOR::metador
+THREAT_ACTOR::ta459
+THREAT_ACTOR::zirconium
+THREAT_ACTOR::apt1
+THREAT_ACTOR::naikon
+THREAT_ACTOR::dust storm
+THREAT_ACTOR::sowbug
+THREAT_ACTOR::mofang
+THREAT_ACTOR::machete
+THREAT_ACTOR::fin5
+THREAT_ACTOR::winter vivern
+THREAT_ACTOR::sidecopy
+THREAT_ACTOR::apt33
+THREAT_ACTOR::lotus blossom
+THREAT_ACTOR::gold southfield
+THREAT_ACTOR::volatile cedar
+THREAT_ACTOR::evilnum
+THREAT_ACTOR::sharpshooter
+THREAT_ACTOR::cleaver
+THREAT_ACTOR::temp.veles
+THREAT_ACTOR::darkhydrus
+THREAT_ACTOR::whitefly
+THREAT_ACTOR::silent librarian
+THREAT_ACTOR::apt18
+THREAT_ACTOR::carbanak
+THREAT_ACTOR::orangeworm
+THREAT_ACTOR::deep panda
+THREAT_ACTOR::apt-c-36
+THREAT_ACTOR::the white company
+THREAT_ACTOR::poseidon group
+THREAT_ACTOR::lazyscripter
+THREAT_ACTOR::gallmaker
+THREAT_ACTOR::moustachedbouncer
+THREAT_ACTOR::copykittens
+THREAT_ACTOR::star blizzard
+THREAT_ACTOR::thrip
+THREAT_ACTOR::stolen pencil
+THREAT_ACTOR::promethium
+THREAT_ACTOR::gcman
+THREAT_ACTOR::ferocious kitten
+THREAT_ACTOR::pittytiger
+THREAT_ACTOR::apt17
+THREAT_ACTOR::water galura
+THREAT_ACTOR::blackoasis
+THREAT_ACTOR::indigozebra
+THREAT_ACTOR::silverterrier
+THREAT_ACTOR::strider
+THREAT_ACTOR::applejeus
+THREAT_ACTOR::scarlet mimic
+THREAT_ACTOR::ta578
+THREAT_ACTOR::apt16
+THREAT_ACTOR::moafee
+THREAT_ACTOR::neodymium
+THREAT_ACTOR::dragonok
+THREAT_ACTOR::taidoor
+THREAT_ACTOR::apt-c-23
+THREAT_ACTOR::monsoon
+THREAT_ACTOR::charming kitten
+THREAT_ACTOR::apt34
+MALWARE::gandcrab
+MALWARE::petya
+MALWARE::cryptolocker
+MALWARE::cerber
+MALWARE::locky
+MALWARE::teslacrypt
+MALWARE::dharma
+MALWARE::sodinokibi
+MALWARE::darkside
+MALWARE::lockbit
+MALWARE::hive
+MALWARE::phobos
+MALWARE::crysis
+MALWARE::globeimposter
+MALWARE::magniber
+MALWARE::stop djvu
+MALWARE::zeppelin
+MALWARE::nemty
+MALWARE::snake ransomware
+MALWARE::vice society
+MALWARE::lorenz
+MALWARE::alphv
+MALWARE::nokoyawa
+MALWARE::rhysida
