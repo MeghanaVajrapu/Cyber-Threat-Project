@@ -1,40 +1,28 @@
-# Virtual environment
+# Virtual environment (can be recreated with pip install)
 venv/
 .venv/
-
-# Model checkpoints and trained models (too large for GitHub)
-checkpoints/
-final_bert_model/
-fine_tuned_model/
-bert_classifier_results/
-tmp_trainer/
-
-# Large data files
-tweets_final.csv
-enterprise-attack.json
 
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
 
-# Environment variables (contains API keys)
+# Environment variables (contains API keys - security)
 .env
 
-# IDE
-.vscode/
-.idea/
+# Gemini agent files
+.gemini/
 
 # OS files
 Thumbs.db
 .DS_Store
 
-# Gemini agent files
-.gemini/
+# Files over GitHub's 100MB limit (optimizer.pt ~835MB, model.safetensors ~417MB)
+# These training checkpoint files are too large for GitHub
+checkpoints/
+bert_classifier_results/
+tmp_trainer/
 
-# PDF and PPT files
-*.pdf
-*.pptx
-
-# Charts copy
-charts copy/
+# Large files in final_bert_model over GitHub 100MB limit
+final_bert_model/optimizer.pt
+final_bert_model/model.safetensors
