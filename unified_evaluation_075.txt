@@ -1,0 +1,6 @@
+Unified Evaluation Results (SBERT Threshold: 0.75, BERT Threshold: 0.5)
+
+TWITTER | SBERT | Acc: 82.53% | Prec: 91.98% | Rec: 69.34% | F1: 79.07%
+TWITTER | BERT | Acc: 90.17% | Prec: 94.43% | Rec: 84.31% | F1: 89.09%
+REDDIT | SBERT | Acc: 98.33% | Prec: 100.00% | Rec: 96.67% | F1: 98.31%
+REDDIT | BERT | Acc: 82.67% | Prec: 86.57% | Rec: 77.33% | F1: 81.69%

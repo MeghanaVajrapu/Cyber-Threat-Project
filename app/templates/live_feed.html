@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8 mx-auto text-center">
+        <h2 class="display-5 fw-bold text-info cyber-glitch"><i class="bi bi-twitter"></i> Live Cyber Threat Feed</h2>
+        <p class="lead text-muted">Monitor real-time tweets for emerging cyber security threats.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center mb-4">
+    <div class="col-md-8">
+        <div class="card cyber-card border-secondary">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.live_feed') }}">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-8">
+                            <label for="search_query" class="visually-hidden">Search Query (Keywords)</label>
+                            <input type="text" class="form-control bg-dark text-light border-secondary"
+                                id="search_query" name="search_query" placeholder="e.g., cyberattack OR ransomware"
+                                value="{{ request.form.get('search_query', 'cyberattack OR ransomware') }}" required>
+                        </div>
+                        <div class="col-2">
+                            <select class="form-select bg-dark text-light border-secondary" name="max_results">
+                                <option value="10" {% if request.form.get('max_results')=='10' %}selected{% endif %}>10
+                                    Tweets</option>
+                                <option value="25" {% if request.form.get('max_results')=='25' %}selected{% endif %}>25
+                                    Tweets</option>
+                                <option value="50" {% if request.form.get('max_results')=='50' %}selected{% endif %}>50
+                                    Tweets</option>
+                            </select>
+                        </div>
+                        <div class="col-2 text-end">
+                            <button type="submit" class="btn btn-outline-info w-100 cyber-btn">
+                                <i class="bi bi-broadcast"></i> SCAN
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        {% if tweets %}
+        <h4 class="text-light mb-3">Analysis Results: <span class="badge bg-secondary">{{ tweets|length }} Tweets
+                Analyzed</span></h4>
+        <div class="row">
+            {% for tweet in tweets %}
+            <div class="col-md-6 mb-4">
+                <div
+                    class="card cyber-card h-100 {% if tweet.label == 'Threat' %}border-danger{% else %}border-success{% endif %}">
+                    <div
+                        class="card-header bg-transparent {% if tweet.label == 'Threat' %}text-danger border-danger{% else %}text-success border-success{% endif %}">
+                        <strong>Tweet #{{ tweet.id }}</strong>
+                        <span
+                            class="float-end badge {% if tweet.label == 'Threat' %}bg-danger{% else %}bg-success{% endif %}">{{
+                            tweet.label | upper }}</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-light"><em>"{{ tweet.text }}"</em></p>
+                        <hr class="border-secondary">
+
+                        <div class="row text-center mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">SBERT Score</small>
+                                <span
+                                    class="{% if tweet.sbert_score > 80 %}text-danger{% else %}text-success{% endif %} fw-bold">{{
+                                    tweet.sbert_score }}%</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">BERT Score</small>
+                                <span
+                                    class="{% if tweet.bert_score > 80 %}text-danger{% else %}text-success{% endif %} fw-bold">{{
+                                    tweet.bert_score }}%</span>
+                            </div>
+                        </div>
+
+                        {% if tweet.label == 'Threat' and tweet.profile %}
+                        <div class="mt-3">
+                            <p class="mb-1"><small class="text-info"><i class="bi bi-tag-fill"></i> Category: <strong>{{
+                                        tweet.profile.category }}</strong></small></p>
+                            <p class="mb-1"><small class="text-warning"><i class="bi bi-geo-alt-fill"></i> Tactics: {{
+                                    tweet.profile.tactics|join(', ') }}</small></p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        {% if request.method == 'POST' %}
+        <div class="alert bg-dark text-light border-secondary text-center">
+            <i class="bi bi-info-circle me-2"></i> No tweets found or an error occurred.
+        </div>
+        {% else %}
+        <div class="card cyber-card border-secondary text-center p-5">
+            <i class="bi bi-twitter text-secondary" style="font-size: 3rem;"></i>
+            <p class="text-muted mt-3">Enter a query and click SCAN to fetch and analyze live tweets.</p>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="cyber-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-grid-fill"></i> Threat Intelligence Dashboard</h2>
+    <span class="badge bg-success bg-opacity-10 text-success border border-success">LIVE FEED ACTIVE</span>
+</div>
+
+<!-- Stats Row -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card cyber-card p-3">
+            <h6 class="text-secondary text-uppercase">Total Threats</h6>
+            <h2 class="text-neon-red fw-bold display-4">{{ stats.total_threats }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card cyber-card p-3">
+            <h6 class="text-secondary text-uppercase">System Status</h6>
+            <h2 class="text-neon-green fw-bold display-6">{{ stats.system_status }}</h2>
+            <small class="text-secondary">Model: SBERT Fine-Tuned</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card cyber-card p-3">
+            <h6 class="text-secondary text-uppercase">Active Campaigns</h6>
+            <h2 class="text-warning fw-bold display-4">{{ stats.active_campaigns }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card cyber-card p-3">
+            <h6 class="text-secondary text-uppercase">Accuracy (Last Batch)</h6>
+            <h2 class="text-info fw-bold display-4">90.17%</h2>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Row -->
+<div class="row">
+    <!-- Recent Alerts Feed -->
+    <!-- Recent Alerts Feed -->
+    <div class="col-md-6">
+        <div class="card cyber-card h-100">
+            <div class="card-header bg-transparent border-bottom border-secondary">
+                <h5 class="mb-0"><i class="bi bi-activity"></i> Recent Alerts (Live Feed)</h5>
+            </div>
+            <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                <table class="table table-dark table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Severity</th>
+                            <th>Alert / Threat</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in stats.recent_alerts %}
+                        <tr>
+                            <td><span class="badge bg-danger">HIGH</span></td>
+                            <td class="text-truncate" style="max-width: 200px;" title="{{ alert.title }}">{{ alert.title
+                                }}</td>
+                            <td>{{ alert.time }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center text-secondary p-3">No recent high-severity alerts.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Twitter Chart -->
+    <div class="col-md-3">
+        <div class="card cyber-card h-100">
+            <div class="card-header bg-transparent border-bottom border-secondary">
+                <h5 class="mb-0"><i class="bi bi-twitter"></i> Twitter Analysis</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="twitterChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reddit Chart -->
+    <div class="col-md-3">
+        <div class="card cyber-card h-100">
+            <div class="card-header bg-transparent border-bottom border-secondary">
+                <h5 class="mb-0"><i class="bi bi-reddit"></i> Reddit Status</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="redditChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js and Initialization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Data from Flask
+    const twitterLabels = {{ stats.twitter_labels | tojson }};
+    const twitterValues = {{ stats.twitter_values | tojson }};
+    const redditLabels = {{ stats.reddit_labels | tojson }};
+    const redditValues = {{ stats.reddit_values | tojson }};
+
+    // Twitter Chart (Doughnut)
+    const ctxTwitter = document.getElementById('twitterChart').getContext('2d');
+    new Chart(ctxTwitter, {
+        type: 'doughnut',
+        data: {
+            labels: twitterLabels,
+            datasets: [{
+                data: twitterValues,
+                backgroundColor: ['#da3633', '#2ea043', '#f1e05a', '#58a6ff', '#8b949e'],
+                borderColor: '#0d1117',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#c9d1d9' } },
+                title: { display: true, text: 'Top Threat Categories', color: '#c9d1d9' }
+            }
+        }
+    });
+
+    // Reddit Chart (Pie)
+    const ctxReddit = document.getElementById('redditChart').getContext('2d');
+    new Chart(ctxReddit, {
+        type: 'pie',
+        data: {
+            labels: redditLabels,
+            datasets: [{
+                data: redditValues,
+                backgroundColor: ['#da3633', '#2ea043', '#f1e05a'],
+                borderColor: '#0d1117',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#c9d1d9' } },
+                title: { display: true, text: 'Threat vs Safe', color: '#c9d1d9' }
+            }
+        }
+    });
+</script>
+{% endblock %}
