@@ -49,9 +49,11 @@ class ModelComparator:
         self.profiler.load_data()
         
         # 6. Load Threat Actor Database for enrichment
-        from threat_actor_loader import load_threat_actors  # type: ignore
+        from threat_actor_loader import load_threat_actors, load_malware_db  # type: ignore
         print("Loading Threat Actor Database...")
         self.threat_actor_db = load_threat_actors(MITRE_PATH)
+        print("Loading Malware Database...")
+        self.malware_db = load_malware_db(MITRE_PATH)
         
     def load_mitre_map(self):
         try:
@@ -137,15 +139,22 @@ class ModelComparator:
         # Threat Actor Enrichment
         threat_actor_details = []
         try:
-            from threat_actor_loader import enrich_threat_actor  # type: ignore
+            from threat_actor_loader import enrich_threat_actor, enrich_malware  # type: ignore
             # Check THREAT_ACTOR entities from NER
             actor_names = extracted_entities.get('THREAT_ACTOR', [])
             for actor_name in actor_names:
                 info = enrich_threat_actor(actor_name, self.threat_actor_db)
                 if info:
                     threat_actor_details.append(info)
+            
+            # Check MALWARE entities from NER for enrichment
+            malware_names = extracted_entities.get('MALWARE', [])
+            for malware_name in malware_names:
+                info = enrich_malware(malware_name, self.malware_db)
+                if info:
+                    threat_actor_details.append(info)
         except Exception as e:
-            print(f"Threat Actor Enrichment Error: {e}")
+            print(f"Enrichment Error: {e}")
                     
         return list(all_techniques), list(all_tactics), category, technique_breakdown, extracted_entities, threat_actor_details
 

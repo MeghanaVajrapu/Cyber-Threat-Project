@@ -6,23 +6,11 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from test_model_comparison import ModelComparator  # type: ignore
-from app.twitter_client import TwitterThreatClient  # type: ignore
 
 bp = Blueprint('main', __name__)
 
 # Global Model Instances (Lazy Loading or Global)
 comparator = None
-twitter_client = None
-
-def get_twitter_client():
-    global twitter_client
-    if twitter_client is None:
-        try:
-            twitter_client = TwitterThreatClient()
-        except Exception as e:
-            print(f"Error loading Twitter client: {e}")
-            return None
-    return twitter_client
 
 def get_comparator():
     global comparator
@@ -237,61 +225,4 @@ def reddit_analysis():
 @bp.route('/performance')
 def performance_analysis():
     return render_template('performance_dashboard.html')
-
-@bp.route('/live-feed', methods=['GET', 'POST'])
-def live_feed():
-    project_title = "Cyber Threat Live Feed"
-    tweets = []
-    analyzed_tweets = []
-    
-    # Initialize Clients
-    tw_client = get_twitter_client()
-    comp = get_comparator()
-
-    if request.method == 'POST':
-        query = request.form.get('search_query', 'cyberattack OR ransomware')
-        max_results = int(request.form.get('max_results', 10))
-
-        if tw_client:
-            # Fetch tweets from Twitter API
-            tweets = tw_client.fetch_threat_tweets(query=query, max_results=max_results)
-            
-            # Process each tweet through our models
-            if comp and tweets and not tweets[0].startswith("Error") and not tweets[0].startswith("Rate") and not tweets[0].startswith("Unauthorized") and not tweets[0].startswith("Access") and not tweets[0].startswith("An error"):
-                for idx, text in enumerate(tweets):
-                    # SBERT Prediction
-                    sbert_score, sbert_label, sbert_emb = comp.predict_sbert(text)
-                    # BERT Prediction
-                    bert_score, bert_label = comp.predict_bert(text)
-
-                    # Decision Logic
-                    final_label = "Threat" if sbert_label == "Threat" or bert_label == "Threat" else "Safe"
-                    
-                    # Generate Profile if it's a Threat
-                    profile = {}
-                    if final_label == "Threat":
-                        techniques, tactics, category, breakdown, entities, actor_details = comp.generate_profile(text, sbert_emb)
-                        profile = {
-                            'techniques': techniques,
-                            'tactics': tactics,
-                            'category': category,
-                            'breakdown': breakdown,
-                            'entities': entities,
-                            'threat_actor_details': actor_details
-                        }
-
-                    analyzed_tweets.append({
-                        'id': idx + 1,
-                        'text': text,
-                        'sbert_score': float(f"{float(sbert_score) * 100:.2f}"),
-                        'bert_score': float(f"{float(bert_score) * 100:.2f}"),
-                        'label': final_label,
-                        'profile': profile
-                    })
-            elif tweets:
-                flash(tweets[0], 'danger')
-        else:
-            flash("Twitter client not initialized. Check your API keys.", 'danger')
-
-    return render_template('live_feed.html', title=project_title, tweets=analyzed_tweets)
 

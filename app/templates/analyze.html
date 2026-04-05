@@ -134,20 +134,26 @@
 </div>
 {% endif %}
 
-<!-- Threat Actor Intelligence Section -->
+<!-- Threat Intelligence Section (Threat Actors + Malware) -->
 {% if result.profile.threat_actor_details %}
 <div class="row">
     <div class="col-md-12">
         <div class="card cyber-card border-warning">
             <div class="card-header bg-transparent text-warning border-warning">
-                <h5 class="mb-0"><i class="bi bi-person-badge-fill"></i> Threat Actor Profile</h5>
+                <h5 class="mb-0"><i class="bi bi-shield-fill-check"></i> Threat Intelligence</h5>
             </div>
             <div class="card-body">
                 {% for actor in result.profile.threat_actor_details %}
                 <div class="card bg-dark border-secondary mb-3">
                     <div class="card-body">
                         <h5 class="card-title text-warning">
-                            <i class="bi bi-shield-exclamation"></i> {{ actor.name }}
+                            {% if actor.entity_type == 'MALWARE' %}
+                            <i class="bi bi-bug-fill"></i> {{ actor.name }}
+                            <span class="badge bg-danger ms-2" style="font-size: 0.7rem;">MALWARE</span>
+                            {% else %}
+                            <i class="bi bi-person-badge-fill"></i> {{ actor.name }}
+                            <span class="badge bg-warning text-dark ms-2" style="font-size: 0.7rem;">THREAT ACTOR</span>
+                            {% endif %}
                         </h5>
                         {% if actor.aliases %}
                         <p class="mb-2">
