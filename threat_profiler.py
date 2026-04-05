@@ -221,17 +221,18 @@ class ThreatProfiler:
             "Cryptojacking": ["cryptojacking", "crypto miner"],
             "Man-in-the-Middle": ["mitm", "man-in-the-middle"],
             "Data Exfiltration": ["exfiltrating", "data exfiltration"],
+            "Credential Access": ["keylog", "credential theft", "steal credentials", "stealing credentials", "password theft", "passwords", "brute force", "credential dump"],
         }
         text = user_text.lower()
         for category, kws in high_confidence_keywords.items():
             if any(k in text for k in kws):
-                category_scores[category] += 6
+                category_scores[category] += 100  # Massive weight to guarantee override
 
         # 3️⃣ Keyword Boost (Secondary)
         for category, kws in self.keywords.items():
             matched_count = sum(1 for k in kws if k in text)
             if matched_count > 0:
-                category_scores[category] += 3 * min(matched_count, 3)  # Cap at 3 matches
+                category_scores[category] += 3 * min(matched_count, 3)  # Cap at +9
 
         # 3️⃣ Tactic-Based Scoring (Tertiary)
         tactic_category_map = {

@@ -110,9 +110,79 @@ def enrich_threat_actor(entity_name, threat_actor_db):
     return None
 
 
+def load_malware_db(json_path=MITRE_PATH):
+    """
+    Load all malware objects from the MITRE ATT&CK JSON file.
+    
+    Returns:
+        dict: Keyed by lowercase malware name AND aliases, value is malware info dict.
+    """
+    malware_db = {}
+
+    if not os.path.exists(json_path):
+        return malware_db
+
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        for obj in data.get("objects", []):
+            if obj.get("type") == "malware":
+                name = obj.get("name", "")
+                aliases = obj.get("aliases", [])
+                description = obj.get("description", "")
+
+                short_desc = clean_description(description)
+
+                malware_info = {
+                    "name": name,
+                    "aliases": [a for a in aliases if a.lower() != name.lower()],
+                    "description": short_desc,
+                    "entity_type": "MALWARE"
+                }
+
+                malware_db[name.lower()] = malware_info
+
+                for alias in aliases:
+                    malware_db[alias.lower()] = malware_info
+
+        print(f"Loaded {len(set(id(v) for v in malware_db.values()))} malware entries from MITRE ATT&CK.")
+
+    except Exception as e:
+        print(f"Error loading malware DB: {e}")
+
+    return malware_db
+
+
+def enrich_malware(entity_name, malware_db):
+    """
+    Look up a detected malware entity in the malware database.
+    
+    Args:
+        entity_name (str): The detected malware name (e.g., "wannacry", "emotet")
+        malware_db (dict): The loaded malware database
+    
+    Returns:
+        dict or None: Malware info if found, None otherwise
+    """
+    name = entity_name.lower().strip()
+
+    if name in malware_db:
+        return malware_db[name]
+
+    # Try normalized matching
+    normalized = name.replace(" ", "").replace("-", "")
+    for key, value in malware_db.items():
+        if key.replace(" ", "").replace("-", "") == normalized:
+            return value
+
+    return None
+
+
 if __name__ == "__main__":
     # Test the loader
     db = load_threat_actors()
+    mdb = load_malware_db()
     
     test_actors = ["apt29", "Cozy Bear", "apt28", "Fancy Bear", "Lazarus Group", "fin7"]
     print("\n--- Threat Actor Enrichment Test ---")
@@ -125,3 +195,15 @@ if __name__ == "__main__":
             print(f"   Description: {info['description'][:100]}...")
         else:
             print(f"\n❌ {actor}: Not found")
+
+    test_malware = ["wannacry", "emotet", "trickbot", "cobalt strike", "lockbit"]
+    print("\n--- Malware Enrichment Test ---")
+    for m in test_malware:
+        info = enrich_malware(m, mdb)
+        if info:
+            print(f"\n✅ {m}:")
+            print(f"   Name: {info['name']}")
+            print(f"   Aliases: {', '.join(info['aliases'][:5])}")
+            print(f"   Description: {info['description'][:100]}...")
+        else:
+            print(f"\n❌ {m}: Not found")

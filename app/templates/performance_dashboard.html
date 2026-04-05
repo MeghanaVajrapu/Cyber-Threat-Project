@@ -6,17 +6,26 @@
     <p class="text-muted">Detailed evaluation metrics comparing BERT (Baseline) vs. SBERT (Semantic Model).</p>
 </div>
 
-<!-- Row 1: ROC Curve (Solo) -->
+
+
+<!-- Row 1: Training Dynamics -->
+<h4 class="text-light mb-3 mt-4"><i class="bi bi-graph-up"></i> Training Dynamics</h4>
 <div class="row">
-    <div class="col-md-12 mb-4">
+    <div class="col-md-6 mb-4">
         <div class="card cyber-card">
-            <div class="card-header border-bottom border-secondary text-info">
-                <i class="bi bi-graph-up-arrow"></i> ROC Curve
+            <div class="card-body text-center p-2 bg-dark">
+                <h6 class="text-light mb-2">BERT Accuracy Progression</h6>
+                <img src="{{ url_for('static', filename='charts/performance/bert_accuracy.png') }}"
+                    class="img-fluid rounded" alt="BERT Accuracy Progression">
             </div>
-            <div class="card-body text-center bg-dark">
-                <img src="{{ url_for('static', filename='charts/performance/roc_curve_comparison.png') }}"
-                    class="img-fluid rounded" style="max-height: 500px;" alt="ROC Curve">
-                <p class="mt-2 small text-muted">Higher curve = Better distinction between Threats & Safe.</p>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card cyber-card">
+            <div class="card-body text-center p-2 bg-dark">
+                <h6 class="text-light mb-2">SBERT Accuracy Progression</h6>
+                <img src="{{ url_for('static', filename='charts/performance/sbert_accuracy.png') }}"
+                    class="img-fluid rounded" alt="SBERT Accuracy Progression">
             </div>
         </div>
     </div>
