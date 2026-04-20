@@ -5,48 +5,156 @@
     <h2><i class="bi bi-graph-up"></i> {{ title }}</h2>
 </div>
 
-<div class="row">
-    <!-- Dataset Distribution (Ground Truth) -->
-    <div class="col-md-6 mb-4">
-        <div class="card cyber-card">
-            <div class="card-header border-bottom border-secondary text-info">
-                <i class="bi bi-twitter"></i> Twitter Dataset Distribution (Ground Truth)
-            </div>
-            <div class="card-body">
-                <canvas id="datasetChart"></canvas>
-            </div>
-        </div>
-    </div>
-
-    <!-- Model Performance Comparison -->
-    <div class="col-md-6 mb-4">
-        <div class="card cyber-card">
-            <div class="card-header border-bottom border-secondary text-warning">
-                <i class="bi bi-bar-chart-fill"></i> Model Accuracy Comparison
-            </div>
-            <div class="card-body">
-                <canvas id="modelChart"></canvas>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row">
+<div class="row mb-4">
     <div class="col-md-12">
         <div class="card cyber-card text-center p-3">
-            <p class="text-muted mb-0">
-                <i class="bi bi-info-circle"></i>
-                <strong>Twitter Output:</strong> {{ stats.threat }} Threats / {{ stats.safe }} Safe
-                <span class="mx-2">|</span>
-                <strong>BERT Accuracy:</strong> {{ performance.bert_accuracy }}%
-                <span class="mx-2">|</span>
-                <strong>SBERT Accuracy:</strong> {{ performance.sbert_accuracy }}%
+            <p class="text-muted mb-0" style="font-size: 1.1rem;">
+                <i class="bi bi-info-circle text-info"></i>
+                <strong>Twitter Dataset:</strong> {{ stats.threat }} Threats / {{ stats.safe }} Safe
+                <span class="mx-3 text-secondary">|</span>
+                <span class="text-warning"><strong>BERT Baseline Accuracy:</strong> {{ performance.bert_accuracy }}%</span>
+                <span class="mx-3 text-secondary">|</span>
+                <span class="text-info"><strong>SBERT Semantic Accuracy:</strong> {{ performance.sbert_accuracy }}%</span>
             </p>
         </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Live Prediction Section (Dataset Sampling) -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-light text-light d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-cpu"></i> Dataset Sampling</span>
+                <div class="d-flex align-items-center">
+                    <label for="sampleSize" class="me-2 mb-0">Sample Size:</label>
+                    <select id="sampleSize" class="form-select form-select-sm bg-dark text-light border-secondary w-auto me-3">
+                        <option value="1">1 Tweet</option>
+                        <option value="3">3 Tweets</option>
+                        <option value="5" selected>5 Tweets</option>
+                        <option value="10">10 Tweets</option>
+                    </select>
+                    <button id="runPredictionBtn" class="btn btn-sm btn-outline-success">
+                        <i class="bi bi-play-fill"></i> Run Prediction
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="text-center d-none py-4">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted mt-2">Running AI inference on selected tweets...</p>
+                </div>
+                
+                <!-- Results Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered cyber-table d-none" id="resultsTable">
+                        <thead>
+                            <tr class="text-center">
+                                <th scope="col" class="w-50">Tweet Text</th>
+                                <th scope="col" class="text-info">Ground Truth</th>
+                                <th scope="col" class="text-success">SBERT Prediction</th>
+                                <th scope="col" class="text-warning">BERT Prediction</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <!-- Populated via Javascript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Dataset Distribution (Ground Truth) -->
+    <div class="col-md-5 mb-4">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-secondary text-info">
+                <i class="bi bi-twitter"></i> Twitter Dataset Distribution (Ground Truth)
+            </div>
+            <div class="card-body">
+                <canvas id="datasetChart" style="max-height: 250px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Performance Comparison -->
+    <div class="col-md-5 mb-4">
+        <div class="card cyber-card">
+            <div class="card-header border-bottom border-secondary text-warning">
+                <i class="bi bi-bar-chart-fill"></i> Model Accuracy Comparison
+            </div>
+            <div class="card-body">
+                <canvas id="modelChart" style="max-height: 250px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    // Live Prediction Fetch Logic
+    document.getElementById('runPredictionBtn').addEventListener('click', function() {
+        const btn = this;
+        const spinner = document.getElementById('loadingSpinner');
+        const table = document.getElementById('resultsTable');
+        const tbody = document.getElementById('resultsBody');
+        const sampleSize = document.getElementById('sampleSize').value;
+
+        // Reset UI
+        btn.disabled = true;
+        table.classList.add('d-none');
+        spinner.classList.remove('d-none');
+        tbody.innerHTML = '';
+
+        fetch('/api/predict_sample', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ n: parseInt(sampleSize) })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.error) {
+                alert("Error: " + data.error);
+                return;
+            }
+
+            // Populate Table
+            data.results.forEach(row => {
+                const tr = document.createElement('tr');
+                
+                // Color Logic for Labels
+                const gtClass = row.ground_truth === 'Threat' ? 'text-danger' : 'text-success';
+                const sbertClass = row.sbert_label === 'Threat' ? 'text-danger fw-bold' : 'text-success';
+                const bertClass = row.bert_label === 'Threat' ? 'text-danger fw-bold' : 'text-success';
+
+                tr.innerHTML = '<td class="text-start small">' + row.text + '</td>' +
+                               '<td class="text-center align-middle ' + gtClass + '">' + row.ground_truth + '</td>' +
+                               '<td class="text-center align-middle ' + sbertClass + '">' + row.sbert_label + '</td>' +
+                               '<td class="text-center align-middle ' + bertClass + '">' + row.bert_label + '</td>';
+                tbody.appendChild(tr);
+            });
+
+            // Show Table
+            spinner.classList.add('d-none');
+            table.classList.remove('d-none');
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Failed to fetch predictions.");
+            spinner.classList.add('d-none');
+        })
+        .finally(() => {
+            btn.disabled = false;
+        });
+    });
+</script>
 <script>
     // --- Data from Flask ---
     const threatCount = {{ stats.threat }};
@@ -75,6 +183,7 @@
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 legend: {
                     position: 'bottom',
@@ -101,11 +210,14 @@
                     'rgba(255, 193, 7, 1)',
                     'rgba(13, 202, 240, 1)'
                 ],
-                borderWidth: 1
+                borderWidth: 1,
+                barPercentage: 0.4,
+                categoryPercentage: 0.6
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     beginAtZero: true,
@@ -120,7 +232,7 @@
             },
             plugins: {
                 legend: {
-                    labels: { color: '#c9d1d9' }
+                    display: false
                 }
             }
         }

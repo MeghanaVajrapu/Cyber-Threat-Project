@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for  # type: ignore
 import sys
 import os
+import re
 
 # Add parent directory to path to import test_model_comparison
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -22,6 +23,53 @@ def get_comparator():
             return None
     return comparator
 
+def is_valid_input(text):
+    clean_text = text.strip()
+    words = clean_text.split()
+    
+    # 1. Word Count Check
+    if len(words) <= 2:
+        return False, "Invalid text. Please enter a valid, descriptive sentence instead of single keywords or characters."
+        
+    # 2. Special Character Density Check
+    alphanumeric_count = sum(c.isalnum() for c in clean_text)
+    total_count = len(clean_text)
+    if total_count > 0:
+        special_ratio = (total_count - alphanumeric_count) / total_count
+        if special_ratio > 0.4:
+            return False, "Input contains an unnatural amount of special characters. Please use standard human language."
+            
+    # 3. Contiguous Length / Keyboard Mashing Check
+    for word in words:
+        # Ignore gibberish checks for standard URLs
+        if word.startswith("http://") or word.startswith("https://") or word.startswith("www."):
+            continue
+            
+        if len(word) > 20:
+            return False, f"The word '{word[:15]}...' is unnaturally long. Please ensure words have proper spaces."
+            
+        # 4. Severe Letter Repetition (e.g. kjjjjjjjj)
+        if re.search(r'(.)\1{4,}', word):
+            return False, "Input contains excessive repeated characters (e.g., 'aaaaa'). Please provide real structural sentences."
+            
+        # 5. Consecutive Consonants (Keyboard Mashing like 'akjdbfka')
+        if re.search(r'[bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ]{6,}', word):
+            return False, f"The word '{word[:15]}' appears to be gibberish keyboard mashing. Please enter valid text."
+            
+        # 6. Consecutive Vowels (Keyboard Mashing like 'aoeuia')
+        if re.search(r'[aeiouAEIOU]{5,}', word):
+            return False, f"The word '{word[:15]}' appears to be gibberish keyboard mashing. Please enter valid text."
+            
+        # 7. Consecutive Special Characters / Symbols mashing (e.g. &*(*)
+        if re.search(r'[^a-zA-Z0-9\s]{3,}', word) and not word.startswith("http"):
+            return False, "Input contains excessive special character grouping. Please use natural human text."
+            
+        # 8. Alphanumeric Mashing (mix of letters and numbers randomly, e.g. whebgww4859ad)
+        if re.search(r'[a-zA-Z]{3,}[0-9]{3,}[a-zA-Z]+', word) or re.search(r'[0-9]{3,}[a-zA-Z]{3,}[0-9]+', word):
+            return False, f"The word '{word[:15]}' appears to be a random alphanumeric sequence. Real words do not mix numbers and letters like this."
+            
+    return True, ""
+
 @bp.route('/', methods=['GET', 'POST'])
 def analyze():
     # Page Title with Project Name
@@ -31,127 +79,45 @@ def analyze():
     if request.method == 'POST':
         text = request.form.get('threat_text')
         if text:
-            comp = get_comparator()
-            if comp:
-                # SBERT Prediction
-                sbert_score, sbert_label, sbert_emb = comp.predict_sbert(text)
-                
-                # BERT Prediction
-                bert_score, bert_label = comp.predict_bert(text)
-
-                # --- KEYWORD OVERRIDE (DDoS / Botnet Fix + Hard Negative Handling) ---
-                # Keywords defined inline (moved from threat_profiler.py)
-                keywords = {
-                    "Ransomware": ["ransom", "encrypt", "bitcoin", "payment", "decrypt", "readme.txt", "files locked", "wannacry", "revil", "darkside"],
-                    "Phishing": ["phishing", "email", "click", "link", "credential", "subject:", "sender", "account locked", "verify your account", "urgent action"],
-                    "Keylogger": ["keylog", "keystroke", "recording", "logging keys", "spyware"],
-                    "Botnet": ["botnet", "ddos ", " ddos", "ddos", "flood", "c2", "command and control", "zombie", "mirai", "dos attack", "denial of service", "dos "],
-                    "Malware": ["malware", "virus", "spyware", "trojan", "worm", "infected", "backdoor", "rootkit", "rat", "remote access trojan"],
-                    "SQL Injection": ["sql injection", "sqli", "union select", "drop table", "1=1", "database dump", "--"],
-                    "XSS": ["xss", "cross-site scripting", "alert(", "<script>", "document.cookie", "payload", "reflected xss", "stored xss"],
-                    "Data Breach": ["data breach", "leak", "exfiltration", "dump", "exposed records", "stolen data", "dark web", "pastebin"],
-                    "Insider Threat": ["insider threat", "privilege escalation", "unauthorized access", "disgruntled employee", "internal misuse"],
-                    "Zero-Day": ["zero-day", "0-day", "exploit", "vulnerability", "patch", "cve-", "unpatched"],
-                    "Cryptojacking": ["cryptojacking", "miner", "monero", "cpu usage", "mining pool", "coinhive", "crypto miner"],
-                    "Man-in-the-Middle": ["mitm", "man-in-the-middle", "arp spoofing", "packet sniffer", "intercept", "wireshark", "session hijacking"],
-                    "Social Engineering": ["social engineering", "pretexting", "baiting", "tailgating", "quid pro quo"]
-                }
-
-                active_threats = []
-                negated_threats = []
-                
-                # Expanded Safety Indicators (Hard Negative Handling)
-                negations = [
-                    "no ", "not ", "non-", "nothing", "safe", "benign", "clean", 
-                    "false positive", "false alarm", "prevent", "protect", 
-                    "defend", "mitigat", "resolved", "fixed", "patched", 
-                    "research", "training", "course", "tutorial", "demo", 
-                    "zero vulnerabilit", "surged", "report", "study", "article",
-                    "news", "survey", "trend", "increased", "decreased",
-                    "insurance", "coverage", "covered", "policy", "bdic",
-                    "complaint", "my phone", "app", "issue", "speaker", "glitch"
-                ]
-                
-                for category, kws in keywords.items():
-                    for k in kws:
-                        if k in text.lower():
-                            start_index = text.lower().find(k)
-                            end_index = start_index + len(k)
-                            
-                            preceding_text = text.lower()[max(0, start_index-50):start_index]
-                            succeeding_text = text.lower()[end_index:min(len(text), end_index+50)]
-                            
-                            is_negated = any(neg in preceding_text for neg in negations) or \
-                                         any(neg in succeeding_text for neg in negations)
-                            
-                            if is_negated:
-                                negated_threats.append(category)
-                            else:
-                                active_threats.append(category)
-
-                # --- THREAT ACTOR OVERRIDE ---
-                # If a known threat actor group is mentioned, apply same negation logic as keywords
-                import re as _re
-                if hasattr(comp, 'profiler') and hasattr(comp.profiler, 'gazetteer'):
-                    text_lower = text.lower()
-                    for entry_type, name in comp.profiler.gazetteer:
-                        if entry_type == "THREAT_ACTOR" and len(name) >= 3:
-                            try:
-                                pattern = r"\b" + _re.escape(name) + r"\b"
-                                match = _re.search(pattern, text_lower)
-                                if match:
-                                    start_index = match.start()
-                                    end_index = match.end()
-                                    preceding_text = text_lower[max(0, start_index-50):start_index]
-                                    succeeding_text = text_lower[end_index:min(len(text), end_index+50)]
-                                    
-                                    is_negated = any(neg in preceding_text for neg in negations) or \
-                                                 any(neg in succeeding_text for neg in negations)
-                                    
-                                    if is_negated:
-                                        negated_threats.append("Threat Actor Activity")
-                                    else:
-                                        active_threats.append("Threat Actor Activity")
-                                    break
-                            except _re.error:
-                                pass
-
-                # Decision Logic
-                if active_threats:
-                    sbert_label = "Threat"
-                    bert_label = "Threat"
-                    if float(sbert_score) < 0.8: sbert_score = 0.99
-                    if float(bert_score) < 0.8: bert_score = 0.99
-                
-                elif negated_threats:
-                    sbert_label = "Safe"
-                    bert_label = "Safe"
-                    sbert_score = 0.05
-                    bert_score = 0.05
-                
-                # Profiling (If Threat)
-                profile = {}
-                if sbert_label == "Threat" or bert_label == "Threat":
-                    techniques, tactics, category, breakdown, entities, actor_details = comp.generate_profile(text, sbert_emb)
-                    profile = {
-                        'techniques': techniques,
-                        'tactics': tactics,
-                        'category': category,
-                        'breakdown': breakdown,
-                        'entities': entities,
-                        'threat_actor_details': actor_details
-                    }
-                
-                result = {
-                    'text': text,
-                    'sbert': {'label': sbert_label, 'score': float(f"{float(sbert_score):.4f}")},
-                    'bert': {'label': bert_label, 'score': float(f"{float(bert_score):.4f}")},
-                    'profile': profile
-                }
-            else:
-                flash("Error: Models could not be loaded. Please check server logs.", "danger")
-                # Preserve text so user doesn't lose it
+            clean_text = text.strip()
+            
+            is_valid, error_msg = is_valid_input(clean_text)
+            
+            if not is_valid:
+                flash(error_msg, "warning")
                 result = {'text': text}
+            else:
+                comp = get_comparator()
+                if comp:
+                    # SBERT Prediction
+                    sbert_score, sbert_label, sbert_emb = comp.predict_sbert(text)
+                
+                    # BERT Prediction
+                    bert_score, bert_label = comp.predict_bert(text)
+    
+                    # Profiling (If Threat)
+                    profile = {}
+                    if sbert_label == "Threat" or bert_label == "Threat":
+                        techniques, tactics, category, breakdown, entities, actor_details = comp.generate_profile(text, sbert_emb)
+                        profile = {
+                            'techniques': techniques,
+                            'tactics': tactics,
+                            'category': category,
+                            'breakdown': breakdown,
+                            'entities': entities,
+                            'threat_actor_details': actor_details
+                        }
+                    
+                    result = {
+                        'text': text,
+                        'sbert': {'label': sbert_label, 'score': float(f"{float(sbert_score):.4f}")},
+                        'bert': {'label': bert_label, 'score': float(f"{float(bert_score):.4f}")},
+                        'profile': profile
+                    }
+                else:
+                    flash("Error: Models could not be loaded. Please check server logs.", "danger")
+                    # Preserve text so user doesn't lose it
+                    result = {'text': text}
                 
     return render_template('analyze.html', result=result, title=project_title)
 
@@ -226,3 +192,44 @@ def reddit_analysis():
 def performance_analysis():
     return render_template('performance_dashboard.html')
 
+@bp.route('/api/predict_sample', methods=['POST'])
+def predict_sample():
+    from flask import jsonify
+    import pandas as pd
+    import random
+    
+    try:
+        data = request.get_json()
+        n = min(10, max(1, int(data.get('n', 5))))
+        
+        csv_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'cyber_threat_dataset.csv')
+        if not os.path.exists(csv_path):
+            return jsonify({'error': 'Dataset not found on server.'}), 404
+            
+        df = pd.read_csv(csv_path)
+        
+        # Sample N random rows
+        sample_df = df.sample(n=n)
+        
+        comp = get_comparator()
+        if not comp:
+            return jsonify({'error': 'AI Models not loaded.'}), 500
+            
+        results = []
+        for index, row in sample_df.iterrows():
+            text = str(row['text'])
+            ground_truth = 'Threat' if int(row['class_label']) == 1 else 'Safe'
+            
+            sbert_score, sbert_label, _ = comp.predict_sbert(text)
+            bert_score, bert_label = comp.predict_bert(text)
+            
+            results.append({
+                'text': text,
+                'ground_truth': ground_truth,
+                'sbert_label': sbert_label,
+                'bert_label': bert_label
+            })
+            
+        return jsonify({'results': results})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500

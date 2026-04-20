@@ -171,6 +171,14 @@ def main():
         if text.lower() in ['exit', 'quit']:
             break
             
+        clean_text = text.strip()
+        word_count = len(clean_text.split())
+        
+        if word_count <= 2:
+            print("\n⚠️ Invalid text. Please enter a valid, descriptive sentence instead of single keywords.")
+            print("="*70)
+            continue
+            
         # Predictions
         sbert_score, sbert_label, sbert_emb = comparator.predict_sbert(text)
         bert_score, bert_label = comparator.predict_bert(text)

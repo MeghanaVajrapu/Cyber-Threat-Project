@@ -213,14 +213,11 @@ class ThreatProfiler:
         # These are unambiguous attack-type names in user text
         high_confidence_keywords = {
             "Ransomware": ["ransomware", "wannacry", "revil", "darkside", "lockbit"],
-            "Phishing": ["phishing", "spear phishing", "spearphishing"],
+            "Phishing": ["phishing", "spear phishing", "spearphishing", "verify your", "confirm your identity", "suspicious activity", "account suspended", "unauthorized login", "secure your account", "credentials immediately", "click the link"],
             "Botnet": ["botnet", "ddos", "denial of service"],
             "SQL Injection": ["sql injection", "sqli"],
-            "XSS": ["xss", "cross-site scripting"],
             "Zero-Day Exploit": ["zero-day", "0-day"],
-            "Cryptojacking": ["cryptojacking", "crypto miner"],
-            "Man-in-the-Middle": ["mitm", "man-in-the-middle"],
-            "Data Exfiltration": ["exfiltrating", "data exfiltration"],
+            "Data Exfiltration": ["exfiltrating", "data exfiltration", "data leak", "data breach"],
             "Credential Access": ["keylog", "credential theft", "steal credentials", "stealing credentials", "password theft", "passwords", "brute force", "credential dump"],
         }
         text = user_text.lower()
@@ -234,7 +231,7 @@ class ThreatProfiler:
             if matched_count > 0:
                 category_scores[category] += 3 * min(matched_count, 3)  # Cap at +9
 
-        # 3️⃣ Tactic-Based Scoring (Tertiary)
+        # 4️⃣ Tactic-Based Scoring (Tertiary)
         tactic_category_map = {
             "impact": ["Ransomware", "Malware"],
             "initial-access": ["Phishing", "SQL Injection", "Zero-Day Exploit"],
@@ -256,8 +253,8 @@ class ThreatProfiler:
                         for cat in tactic_category_map[tactic]:
                             category_scores[cat] += 2
 
-        # 4️⃣ CVE Boost for Zero-Day
-        if "cve-" in text:
+        # 3️⃣ CVE Boost for Zero-Day
+        if "cve-" in user_text.lower():
             category_scores["Zero-Day Exploit"] += 4
 
         if not category_scores:
