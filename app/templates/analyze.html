@@ -12,7 +12,7 @@
             <h5 class="card-title text-success mb-3"><i class="bi bi-terminal-fill"></i> Enter Input Text</h5>
             <form method="POST">
                 <div class="mb-3">
-                    <textarea class="form-control bg-dark text-light border-secondary" name="threat_text" rows="5"
+                    <textarea class="form-control cyber-input" name="threat_text" rows="5"
                         placeholder="Paste suspicious text here..."
                         required>{{ result.text if result else '' }}</textarea>
                 </div>
@@ -23,7 +23,7 @@
     </div>
 </div>
 
-{% if result %}
+{% if result and 'sbert' in result %}
 <div class="row">
     <!-- SBERT Result -->
     <div class="col-md-6">
@@ -73,7 +73,7 @@
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-dark table-hover table-bordered">
+                    <table class="table table-hover table-bordered cyber-table">
                         <thead>
                             <tr class="text-center">
                                 <th scope="col" class="text-info w-25 text-center">Technique ID</th>
@@ -116,11 +116,11 @@
                 <h5 class="mb-0"><i class="bi bi-search"></i> Identified Threat Indicators</h5>
             </div>
             <div class="card-body">
-                <ul class="list-group list-group-flush bg-dark text-light">
+                <ul class="list-group list-group-flush cyber-list">
                     {% for label, words in result.profile.entities.items() %}
                     {% if words %}
                     {% for word in words %}
-                    <li class="list-group-item bg-dark text-light border-secondary">
+                    <li class="list-group-item cyber-list-item">
                         <span class="badge bg-secondary me-2">{{ label }}</span>
                         <span class="fw-bold text-info">{{ word }}</span>
                     </li>
@@ -144,7 +144,7 @@
             </div>
             <div class="card-body">
                 {% for actor in result.profile.threat_actor_details %}
-                <div class="card bg-dark border-secondary mb-3">
+                <div class="card cyber-card-inner border-secondary mb-3">
                     <div class="card-body">
                         <h5 class="card-title text-warning">
                             {% if actor.entity_type == 'MALWARE' %}
@@ -164,7 +164,7 @@
                         </p>
                         {% endif %}
                         {% if actor.description %}
-                        <p class="card-text text-light small mb-0">
+                        <p class="card-text small mb-0">
                             <strong class="text-muted">Description:</strong> {{ actor.description }}
                         </p>
                         {% endif %}
